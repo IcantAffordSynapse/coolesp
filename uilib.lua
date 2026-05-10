@@ -13,6 +13,12 @@ else
     mainGui.Parent = CoreGui
 end
 
+UserInputService.InputBegan:Connect(function(key, gamep)
+    if not gamep and key.KeyCode == getgenv().ToggleKey then
+        mainGui.Enabled = not mainGui.Enabled
+    end
+end)
+
 local lib = {}
 
 function lib:Window(winName)
@@ -87,7 +93,7 @@ function lib:Window(winName)
         TopBar.Size = UDim2.new(0, 337, 0, 43)
         TopBar.BorderSizePixel = 0
         TopBar.BackgroundColor3 = Color3.fromRGB(54, 54, 54)
-        TopBar.Parent = SettingsWindow
+        TopBar.Parent = MainWindow
 
         local WindowTitle = Instance.new("TextLabel")
         WindowTitle.TextWrapped = true
@@ -108,7 +114,7 @@ function lib:Window(winName)
         WindowTitle.Parent = TopBar
 
         local UICorner = Instance.new("UICorner")
-        UICorner.Parent = SettingsWindow
+        UICorner.Parent = MainWindow
 
         local ElementsContainer = Instance.new("CanvasGroup")
         ElementsContainer.BorderColor3 = Color3.fromRGB(0, 0, 0)
@@ -119,18 +125,12 @@ function lib:Window(winName)
         ElementsContainer.Size = UDim2.new(0, 305, 0, 269)
         ElementsContainer.BorderSizePixel = 0
         ElementsContainer.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-        ElementsContainer.Parent = SettingsWindow
+        ElementsContainer.Parent = MainWindow
 
         local UIListLayout = Instance.new("UIListLayout")
         UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
         UIListLayout.Parent = ElementsContainer
     end
-
-    UserInputService.InputBegan:Connect(function(key, gamep)
-        if not gamep and key.KeyCode == getgenv().ToggleKey then
-            mainGui.Enabled = not mainGui.Enabled
-        end
-    end)
 
     local elements = {}
 
